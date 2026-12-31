@@ -165,7 +165,6 @@ async function borrarViejos() {
 
 async function jugar() {
 	$('jugar').hidden = true;
-	$('peso').hidden = true;
 	$('aviso').hidden = true;
 	$('carga').hidden = false;
 	const ciudad = lista.paquetes.ciudad;
@@ -174,7 +173,7 @@ async function jugar() {
 	const mostrar = () => {
 		const suma = Math.min(hecho.motor + hecho.ciudad, total);
 		$('barra').value = suma / total;
-		$('estado').textContent = suma < total ? `${Math.round(suma / MB)} de ${Math.round(total / MB)} MB` : 'Armando la ciudad…';
+		$('estado').textContent = suma < total ? `${Math.round(suma / MB)}/${Math.round(total / MB)} MB` : 'Armando la ciudad…';
 	};
 	mostrar();
 	motor = new Engine({
@@ -225,12 +224,5 @@ async function jugar() {
 		avisar('No se pudo leer la lista de archivos. Recargá la página.');
 		return;
 	}
-	const trozos = lista.paquetes.ciudad.trozos;
-	const guardados = await cajon();
-	const estan = await Promise.all(trozos.map((t) => guardados?.match(t.archivo)));
-	const falta_bajar = trozos.reduce((suma, t, i) => suma + (estan[i] ? 0 : t.baja), 0);
-	$('peso').textContent = falta_bajar
-		? `La primera vez baja unos ${Math.round((falta_bajar + lista.motor) / MB)} MB. Cada facultad se baja al entrar.`
-		: 'Ya está bajado en este navegador.';
 	$('jugar').addEventListener('click', jugar);
 }());

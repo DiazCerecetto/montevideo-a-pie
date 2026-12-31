@@ -28,16 +28,15 @@ html, body {
 	position: relative;
 	z-index: 1;
 	min-height: 100%;
-	padding: clamp(24px, 7vh, 80px) clamp(20px, 7vw, 110px);
+	padding: 24px clamp(20px, 7vw, 110px) 14px;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	justify-content: center;
 	gap: 14px;
 	background: linear-gradient(90deg, rgb(15 36 40 / .95) 25%, rgb(15 36 40 / .55) 60%, rgb(15 36 40 / .15)), url(portada.jpg) center / cover;
 }
 
-h1 { margin: 0; font-size: clamp(36px, 6vw, 62px); line-height: 1.1; }
+h1 { margin: auto 0 0; font-size: clamp(36px, 6vw, 62px); line-height: 1.1; }
 p { margin: 0; max-width: 34em; }
 a { color: inherit; }
 .chico { font-size: 14px; color: var(--suave); }
@@ -62,9 +61,4 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--texto); outline
 progress { width: 100%; height: 10px; accent-color: var(--dorado); }
 #aviso { padding: 10px 14px; border-left: 4px solid var(--dorado); background: rgb(0 0 0 / .4); }
 
-dl { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; max-width: 34em; }
-dl div { display: flex; gap: 8px; }
-dt { font-weight: 700; }
-dd { margin: 0; color: var(--suave); }
-
-footer { margin-top: 18px; max-width: 40em; }
+footer { margin-top: auto; font-size: 11px; color: var(--suave); }
