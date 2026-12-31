@@ -3,52 +3,52 @@
 	"motor": 39514754,
 	"paquetes": {
 		"ciudad": {
-			"tamano": 351408672,
+			"tamano": 351421516,
 			"trozo": 33554432,
 			"trozos": [
 				{
-					"archivo": "datos/ciudad-0-daafd93a9c.bin",
-					"baja": 17713549
+					"archivo": "datos/ciudad-0-adcbf0c191.bin",
+					"baja": 17713553
 				},
 				{
-					"archivo": "datos/ciudad-1-65da732b0d.bin",
-					"baja": 16404378
+					"archivo": "datos/ciudad-1-e02532c066.bin",
+					"baja": 16404394
 				},
 				{
-					"archivo": "datos/ciudad-2-5ce2201c55.bin",
-					"baja": 21133867
+					"archivo": "datos/ciudad-2-2a93dc74a6.bin",
+					"baja": 21133870
 				},
 				{
-					"archivo": "datos/ciudad-3-67ae8874c5.bin",
-					"baja": 17060065
+					"archivo": "datos/ciudad-3-74f83a35b7.bin",
+					"baja": 17060038
 				},
 				{
-					"archivo": "datos/ciudad-4-1401776e34.bin",
-					"baja": 17509053
+					"archivo": "datos/ciudad-4-6029cbb8a6.bin",
+					"baja": 17509054
 				},
 				{
-					"archivo": "datos/ciudad-5-978863a08c.bin",
-					"baja": 23615071
+					"archivo": "datos/ciudad-5-0883e45fff.bin",
+					"baja": 23630550
 				},
 				{
-					"archivo": "datos/ciudad-6-48b3e84526.bin",
-					"baja": 20395920
+					"archivo": "datos/ciudad-6-c1a5cc7e01.bin",
+					"baja": 20398686
 				},
 				{
-					"archivo": "datos/ciudad-7-1e840a0a00.bin",
-					"baja": 33458859
+					"archivo": "datos/ciudad-7-263c517a68.bin",
+					"baja": 33459029
 				},
 				{
-					"archivo": "datos/ciudad-8-b6bc6b8a43.bin",
-					"baja": 33541313
+					"archivo": "datos/ciudad-8-887c9e1a59.bin",
+					"baja": 33540800
 				},
 				{
-					"archivo": "datos/ciudad-9-8ab8512ade.bin",
-					"baja": 33557767
+					"archivo": "datos/ciudad-9-c1e7bf2404.bin",
+					"baja": 33557582
 				},
 				{
-					"archivo": "datos/ciudad-10-2a0374a814.bin",
-					"baja": 14474804
+					"archivo": "datos/ciudad-10-1433f2e48d.bin",
+					"baja": 14467917
 				}
 			]
 		},
@@ -111,6 +111,82 @@
 				{
 					"archivo": "datos/fic-0-816067d4b1.bin",
 					"baja": 29741007
+				}
+			]
+		}
+	},
+	"movil": {
+		"ciudad": {
+			"tamano": 208797736,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/movil-ciudad-0-f6b8e35081.bin",
+					"baja": 19758636
+				},
+				{
+					"archivo": "datos/movil-ciudad-1-df116e12d3.bin",
+					"baja": 18205383
+				},
+				{
+					"archivo": "datos/movil-ciudad-2-4f31cee895.bin",
+					"baja": 25508209
+				},
+				{
+					"archivo": "datos/movil-ciudad-3-774d916eae.bin",
+					"baja": 23133440
+				},
+				{
+					"archivo": "datos/movil-ciudad-4-aa47971890.bin",
+					"baja": 33496347
+				},
+				{
+					"archivo": "datos/movil-ciudad-5-d6be3094d1.bin",
+					"baja": 33535056
+				},
+				{
+					"archivo": "datos/movil-ciudad-6-1f0a1b858f.bin",
+					"baja": 6061930
+				}
+			]
+		},
+		"fadu": {
+			"tamano": 23055640,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/movil-fadu-0-15c30509c9.bin",
+					"baja": 22414410
+				}
+			]
+		},
+		"fcea": {
+			"tamano": 2662424,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/movil-fcea-0-7ff32c8474.bin",
+					"baja": 2615271
+				}
+			]
+		},
+		"fder": {
+			"tamano": 2195152,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/movil-fder-0-557f0674ee.bin",
+					"baja": 1452647
+				}
+			]
+		},
+		"fic": {
+			"tamano": 25143628,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/movil-fic-0-dc6f6882f1.bin",
+					"baja": 23211276
 				}
 			]
 		}

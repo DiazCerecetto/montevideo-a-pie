@@ -6,7 +6,7 @@ Un juego para caminar por Parque Rodó, Palermo y Cordón, tomarse un ómnibus y
 
 ![Portada del juego](portada.jpg)
 
-Hace falta una computadora con teclado y mouse. Está probado en Edge. La primera vez baja unos 290 MB y después queda guardado en el navegador.
+Se juega en una computadora con teclado y mouse. También abre en teléfonos, con una versión más liviana y controles táctiles, pero eso está en prueba. Está probado en Edge y, en Android, en Chrome. La primera vez baja unos 290 MB, o 200 MB en un teléfono, y después queda guardado en el navegador.
 
 ## Controles
 

@@ -8,6 +8,13 @@ const MB = 1e6;
 let lista;
 let motor;
 
+// Sin mouse se juega con los dedos y se baja la versión liviana. Lo lee también scripts/tactil.gd.
+// Con #dedos en la dirección se la puede probar en una computadora.
+window.conDedos = matchMedia('(hover: none) and (pointer: coarse)').matches || location.hash === '#dedos';
+// Las texturas livianas vienen en ETC2, que las placas de computadora casi nunca leen.
+const livianos = window.conDedos
+	&& !!document.createElement('canvas').getContext('webgl2')?.getExtension('WEBGL_compressed_texture_etc');
+
 // Los shaders de Godot traen siempre el cálculo de las luces de área, que el juego no usa. Es la parte más
 // lenta de compilar: sin ella cada uno tarda la sexta parte y los interiores abren mucho antes.
 (function sinLucesDeArea() {
@@ -95,9 +102,11 @@ async function bajarTrozo({ archivo, baja }, sumar) {
 	return blob;
 }
 
+const peso = (paquete) => paquete.trozos.reduce((suma, t) => suma + t.baja, 0);
+
 async function bajarPaquete({ tamano, trozo, trozos }, alAvanzar) {
 	const datos = new Uint8Array(tamano);
-	const total = trozos.reduce((suma, t) => suma + t.baja, 0);
+	const total = peso({ trozos });
 	let bajado = 0;
 	const sumar = (n) => { bajado += n; alAvanzar(bajado, total); };
 	const cola = trozos.map((t, i) => [t, i * trozo]);
@@ -136,10 +145,21 @@ window.interiores = {
 		const viaje = this.enCamino[id];
 		if (!viaje) {
 			const nuevo = this.enCamino[id] = { avance: 0 };
-			bajarPaquete(paquete, (hecho, total) => { nuevo.avance = 0.99 * hecho / total; }).then((datos) => {
-				motor.copyToFS(`/interiores/${id}.pck`, datos);
+			// En un teléfono, además, las texturas que ahí son distintas.
+			const partes = [[paquete, id]];
+			if (livianos && lista.movil[id]) partes.push([lista.movil[id], `${id}-movil`]);
+			const hecho = partes.map(() => 0);
+			const total = partes.reduce((suma, [p]) => suma + peso(p), 0);
+			(async () => {
+				for (const [i, [parte, nombre]] of partes.entries()) {
+					const datos = await bajarPaquete(parte, (bajado) => {
+						hecho[i] = bajado;
+						nuevo.avance = 0.99 * hecho.reduce((a, b) => a + b) / total;
+					});
+					motor.copyToFS(`/interiores/${nombre}.pck`, datos);
+				}
 				nuevo.avance = 1;
-			}).catch((error) => {
+			})().catch((error) => {
 				console.error(error);
 				nuevo.avance = -1;
 			});
@@ -156,19 +176,31 @@ function avisar(texto) {
 }
 
 async function borrarViejos() {
-	const vigentes = new Set(Object.values(lista.paquetes).flatMap((p) => p.trozos.map((t) => new URL(t.archivo, location).href)));
+	const vigentes = new Set([...Object.values(lista.paquetes), ...Object.values(lista.movil)].flatMap((p) => p.trozos.map((t) => new URL(t.archivo, location).href)));
 	const guardados = await cajon();
 	for (const pedido of await guardados?.keys() ?? []) {
 		if (!vigentes.has(pedido.url)) await guardados.delete(pedido);
 	}
 }
 
+// En un teléfono se juega acostado y a pantalla completa. Tiene que pedirse en el momento del toque, y el
+// iPhone no lo permite: ahí queda el cartel que pide girarlo.
+async function acostar() {
+	try {
+		await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+		await screen.orientation.lock('landscape');
+	} catch (error) {
+		console.info(error);
+	}
+}
+
 async function jugar() {
+	if (window.conDedos) acostar();
 	$('jugar').hidden = true;
 	$('aviso').hidden = true;
 	$('carga').hidden = false;
-	const ciudad = lista.paquetes.ciudad;
-	const total = lista.motor + ciudad.trozos.reduce((suma, t) => suma + t.baja, 0);
+	const { ciudad } = livianos ? lista.movil : lista.paquetes;
+	const total = lista.motor + peso(ciudad);
 	const hecho = { motor: 0, ciudad: 0 };
 	const mostrar = () => {
 		const suma = Math.min(hecho.motor + hecho.ciudad, total);
@@ -196,6 +228,7 @@ async function jugar() {
 		await motor.preloadFile(datos.buffer, 'ciudad.pck');
 		await motor.start({ args: ['--main-pack', 'ciudad.pck'] });
 		$('entrada').remove();
+		if (window.conDedos) $('girar').hidden = false;
 		$('juego').focus();
 		borrarViejos();
 	} catch (error) {
@@ -211,11 +244,8 @@ async function jugar() {
 	const falta = Engine.getMissingFeatures({ threads: false });
 	if (falta.length || !window.DecompressionStream) {
 		$('jugar').disabled = true;
-		avisar('Este navegador no puede correr el juego. Probá con una versión nueva de Chrome, Edge o Firefox, en una computadora.');
+		avisar('Este navegador no puede correr el juego. Probá con una versión nueva de Chrome, Edge, Firefox o Safari.');
 		return;
-	}
-	if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
-		avisar('Se juega con teclado y mouse. En un celular no se puede manejar.');
 	}
 	try {
 		lista = await (await fetch('datos/lista.json', { cache: 'no-cache' })).json();

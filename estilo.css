@@ -22,6 +22,25 @@ html, body {
 	inset: 0;
 	display: block;
 	outline: none;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+#girar { display: none; }
+
+@media (orientation: portrait) {
+	#girar {
+		position: fixed;
+		inset: 0;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		max-width: none;
+		background: var(--fondo);
+		font-size: 20px;
+	}
 }
 
 #entrada {
