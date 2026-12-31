@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Montevideo a pie</title>
+	<meta name="description" content="Juego para recorrer Parque Rodó, Palermo y Cordón y entrar a seis facultades. Se juega en el navegador.">
+	<meta name="theme-color" content="#0f2428">
+	<link rel="icon" href="icono.png">
+	<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+	<canvas id="juego" tabindex="0">Tu navegador no puede mostrar el juego.</canvas>
+
+	<main id="entrada">
+		<h1>Montevideo a pie</h1>
+		<p>Un juego para caminar por Parque Rodó, Palermo y Cordón, tomarse un ómnibus y entrar a seis facultades.</p>
+
+		<button id="jugar" type="button">Jugar</button>
+		<p id="peso" class="chico"></p>
+
+		<div id="carga" hidden>
+			<progress id="barra" max="1" value="0" aria-label="Descarga del juego"></progress>
+			<p id="estado" class="chico" role="status"></p>
+		</div>
+		<p id="aviso" role="alert" hidden></p>
+
+		<dl>
+			<div><dt>WASD</dt><dd>caminar</dd></div>
+			<div><dt>Mouse</dt><dd>mirar</dd></div>
+			<div><dt>Shift</dt><dd>correr</dd></div>
+			<div><dt>E</dt><dd>interactuar</dd></div>
+			<div><dt>M</dt><dd>mapa</dd></div>
+			<div><dt>Esc</dt><dd>pausa</dd></div>
+		</dl>
+
+		<footer class="chico">
+			Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> y datos abiertos de la Intendencia de Montevideo.
+			<a href="https://github.com/DiazCerecetto/montevideo-a-pie/blob/main/CREDITOS.md">Créditos y licencias</a>
+		</footer>
+	</main>
+
+	<script src="motor.js"></script>
+	<script src="pagina.js"></script>
+</body>
+</html>
