@@ -1,0 +1,118 @@
+{
+	"version": "0.6.0-alpha",
+	"motor": 39514754,
+	"paquetes": {
+		"ciudad": {
+			"tamano": 351408672,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/ciudad-0-daafd93a9c.bin",
+					"baja": 17713549
+				},
+				{
+					"archivo": "datos/ciudad-1-65da732b0d.bin",
+					"baja": 16404378
+				},
+				{
+					"archivo": "datos/ciudad-2-5ce2201c55.bin",
+					"baja": 21133867
+				},
+				{
+					"archivo": "datos/ciudad-3-67ae8874c5.bin",
+					"baja": 17060065
+				},
+				{
+					"archivo": "datos/ciudad-4-1401776e34.bin",
+					"baja": 17509053
+				},
+				{
+					"archivo": "datos/ciudad-5-978863a08c.bin",
+					"baja": 23615071
+				},
+				{
+					"archivo": "datos/ciudad-6-48b3e84526.bin",
+					"baja": 20395920
+				},
+				{
+					"archivo": "datos/ciudad-7-1e840a0a00.bin",
+					"baja": 33458859
+				},
+				{
+					"archivo": "datos/ciudad-8-b6bc6b8a43.bin",
+					"baja": 33541313
+				},
+				{
+					"archivo": "datos/ciudad-9-8ab8512ade.bin",
+					"baja": 33557767
+				},
+				{
+					"archivo": "datos/ciudad-10-2a0374a814.bin",
+					"baja": 14474804
+				}
+			]
+		},
+		"fadu": {
+			"tamano": 40453568,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/fadu-0-3185dd0f64.bin",
+					"baja": 32082074
+				},
+				{
+					"archivo": "datos/fadu-1-992e5fe576.bin",
+					"baja": 6663250
+				}
+			]
+		},
+		"fcea": {
+			"tamano": 51202224,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/fcea-0-049dce67f8.bin",
+					"baja": 31401440
+				},
+				{
+					"archivo": "datos/fcea-1-0ab5ecf83e.bin",
+					"baja": 16583344
+				}
+			]
+		},
+		"fcs": {
+			"tamano": 27029216,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/fcs-0-27ad602e20.bin",
+					"baja": 25881016
+				}
+			]
+		},
+		"fder": {
+			"tamano": 49450420,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/fder-0-b148cf1312.bin",
+					"baja": 29145405
+				},
+				{
+					"archivo": "datos/fder-1-0a46311eb6.bin",
+					"baja": 15652081
+				}
+			]
+		},
+		"fic": {
+			"tamano": 31347492,
+			"trozo": 33554432,
+			"trozos": [
+				{
+					"archivo": "datos/fic-0-816067d4b1.bin",
+					"baja": 29741007
+				}
+			]
+		}
+	}
+}
